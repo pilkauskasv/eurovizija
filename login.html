@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prisijungimas – Eurovizija 2026</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Eurovizija <span>Balsavimas</span></a>
+    <nav aria-label="Pagrindinė navigacija">
+      <a href="index.html">Pradžia</a>
+      <a href="vote.html">Balsuoti</a>
+    </nav>
+    <div class="header-actions">
+      <span id="userInfo"></span>
+      <a class="btn compact" href="login.html" id="loginLink">Prisijungti</a>
+      <button class="btn secondary compact hidden" id="logoutBtn" type="button">Atsijungti</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="card form-box">
+      <h1>Prisijungimas</h1>
+      <p style="color: var(--muted); margin-top: 0;">Prisijunkite, kad galėtumėte balsuoti.</p>
+
+      <div id="registerOk" class="alert success hidden" role="status">
+        Registracija sėkminga. Dabar galite prisijungti.
+      </div>
+      <div id="loginError" class="alert error hidden" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>El. paštas</span>
+          <input type="email" id="loginEmail" placeholder="vardas@pavyzdys.lt" autocomplete="username" />
+        </label>
+        <label class="field">
+          <span>Slaptažodis</span>
+          <input type="password" id="loginPassword" placeholder="Slaptažodis" autocomplete="current-password" />
+        </label>
+        <button class="btn" type="submit" style="width: 100%;">Prisijungti</button>
+      </form>
+
+      <p class="switch">
+        Neturite paskyros? <a href="register.html">Registruotis</a>
+      </p>
+
+      <div class="hint">
+        <strong>Demo paskyros prototipo testavimui:</strong>
+        vartotojas1@pvz.lt / slaptazodis1 (Lietuva)<br />
+        vartotojas2@pvz.lt / slaptazodis2 (Švedija)
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Studijų projekto prototipas. <button id="resetBtn" type="button">Išvalyti demo duomenis</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

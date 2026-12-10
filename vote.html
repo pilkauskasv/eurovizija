@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balsavimas – Eurovizija 2026</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Eurovizija <span>Balsavimas</span></a>
+    <nav aria-label="Pagrindinė navigacija">
+      <a href="index.html">Pradžia</a>
+      <a href="vote.html" class="active">Balsuoti</a>
+    </nav>
+    <div class="header-actions">
+      <span id="userInfo"></span>
+      <a class="btn compact" href="login.html" id="loginLink">Prisijungti</a>
+      <button class="btn secondary compact hidden" id="logoutBtn" type="button">Atsijungti</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Nuoseklus balsavimas pagal vietas -->
+    <section id="voteSection">
+      <div class="place-header">
+        <h1 id="placeTitle">Pasirinkite savo pirmą vietą</h1>
+        <p class="place-points" id="placePoints">Ši daina gaus 12 balų</p>
+      </div>
+      <p class="own-info" id="ownInfo"></p>
+
+      <!-- Dainų sąrašas dabartinei vietai -->
+      <div class="vote-list" id="voteList"></div>
+
+      <!-- Klausimas po 3–9 vietos pasirinkimo -->
+      <div id="morePrompt" class="card more-prompt hidden">
+        <h2>Ar norite balsuoti už dar daugiau šalių?</h2>
+        <p id="morePromptHint" style="color: var(--muted);"></p>
+        <div class="actions">
+          <button class="btn" id="moreYesBtn" type="button">Taip</button>
+          <button class="btn secondary" id="moreNoBtn" type="button">Ne</button>
+        </div>
+      </div>
+
+      <!-- Rodyklės į priekį ir atgal svetainės apačioje -->
+      <div class="vote-nav-bar">
+        <button class="btn secondary nav-arrow-btn" id="prevStepBtn" type="button" aria-label="Atgal">
+          <span aria-hidden="true">&#8592;</span> Atgal
+        </button>
+        <div class="step-status" id="stepStatus"></div>
+        <button class="btn nav-arrow-btn" id="nextStepBtn" type="button" aria-label="Į priekį">
+          Į priekį <span aria-hidden="true">&#8594;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Balso patvirtinimas -->
+    <section id="confirmBox" class="card confirm-box hidden">
+      <h2>Patvirtinkite balsus</h2>
+      <p style="color: var(--muted);">Jūsų pasirinktos šalys ir skirti balai:</p>
+      <ul class="summary" id="confirmList"></ul>
+      <div class="actions">
+        <button class="btn" id="confirmBtn" type="button">Patvirtinti balsus</button>
+        <button class="btn secondary" id="cancelBtn" type="button">Grįžti atgal ir keisti</button>
+      </div>
+    </section>
+
+    <!-- 3. Balsas užskaitytas -->
+    <section id="resultBox" class="card result-box hidden">
+      <div class="alert success" role="status">Balsas užskaitytas</div>
+      <p style="color: var(--muted);">Ačiū! Jūsų skirti balai:</p>
+      <ul class="summary" id="resultList"></ul>
+      <div class="actions">
+        <a class="btn secondary" href="index.html">Į pradžią</a>
+      </div>
+    </section>
+
+    <!-- Jau balsavo -->
+    <section id="alreadyVoted" class="card result-box hidden">
+      <div class="alert info" role="status">Balsuoti pakartotinai negalima</div>
+      <p id="alreadyText" style="color: var(--muted);"></p>
+      <ul class="summary" id="alreadyList"></ul>
+      <div class="actions">
+        <a class="btn secondary" href="index.html">Į pradžią</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Studijų projekto prototipas. <button id="resetBtn" type="button">Išvalyti demo duomenis</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

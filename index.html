@@ -1,29 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="lt">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eurovizija 2026 – Balsavimas</title>
-    <meta
-      name="description"
-      content="Internetinė Eurovizijos balsavimo sistema su nuosekliu vietų pasirinkimu nuo 1 iki 10 vietos."
-    />
-    <meta property="og:title" content="Eurovizija 2026 – Balsavimas" />
-    <meta
-      property="og:description"
-      content="Internetinė Eurovizijos balsavimo sistema su nuosekliu vietų pasirinkimu nuo 1 iki 10 vietos."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#0b0a16] text-white antialiased selection:bg-[#ff2e93]/30 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eurovizija 2026 – Balsavimas</title>
+  <meta name="description" content="Internetinė Eurovizijos balsavimo sistema su nuosekliu vietų pasirinkimu nuo 1 iki 10 vietos." />
+  <meta property="og:title" content="Eurovizija 2026 – Balsavimas" />
+  <meta property="og:description" content="Internetinė Eurovizijos balsavimo sistema su nuosekliu vietų pasirinkimu nuo 1 iki 10 vietos." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Eurovizija <span>Balsavimas</span></a>
+    <nav aria-label="Pagrindinė navigacija">
+      <a href="index.html" class="active">Pradžia</a>
+      <a href="vote.html">Balsuoti</a>
+    </nav>
+    <div class="header-actions">
+      <span id="userInfo"></span>
+      <a class="btn compact" href="login.html" id="loginLink">Prisijungti</a>
+      <button class="btn secondary compact hidden" id="logoutBtn" type="button">Atsijungti</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Balsuok už savo favoritą</h1>
+      <p>Internetinė Eurovizijos balsavimo sistema. Vienas vartotojas – vienas balsas: privalomai skiriami 12, 10 ir 8 taškai trims dainoms, o norint galima balsuoti ir už dar daugiau šalių iki 10 vietos (7–1 taškai).</p>
+      <div class="hero-actions">
+        <a class="btn" href="vote.html">Balsuoti</a>
+        <a class="btn secondary" href="register.html">Registruotis</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="howToVoteHeading">
+      <h2 id="howToVoteHeading">Kaip balsuoti</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Registruokitės ir prisijunkite</h3>
+          <p>Registracijos metu pasirinkite savo šalį.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>Paskirstykite taškus</h3>
+          <p>Išsirinkite bent 3 šalis (12, 10, 8 balai), o jei norite – tęskite iki 10 šalių (7–1 balai). Savo šalies rinktis negalima.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>Patvirtinkite balsą</h3>
+          <p>Peržiūrėkite pasirinktų šalių sąrašą ir patvirtinkite balsus. Balsuoti galima tik vieną kartą.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="participantsHeading">
+      <div class="section-head">
+        <h2 id="participantsHeading">Dalyviai</h2>
+        <span class="section-count" id="participantsCount"></span>
+      </div>
+      <div class="participants" id="participants"></div>
+    </section>
+  </main>
+
+  <footer>
+    Studijų projekto prototipas. <button id="resetBtn" type="button">Išvalyti demo duomenis</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>
