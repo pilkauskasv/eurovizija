@@ -1,0 +1,6 @@
+{
+  "name": "Eurovizija 2026 – Balsavimas",
+  "description": "Internetinė Eurovizijos balsavimo sistema su nuosekliu vietų pasirinkimu nuo 1 iki 10 vietos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
